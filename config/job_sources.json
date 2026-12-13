@@ -1,0 +1,68 @@
+{
+  "sources": [
+    {
+      "name": "LinkedIn",
+      "enabled": true,
+      "type": "job_board",
+      "requires_login": true,
+      "base_url": "https://www.linkedin.com/jobs",
+      "adapter": "linkedin",
+      "discovery": true
+    },
+    {
+      "name": "Indeed",
+      "enabled": false,
+      "type": "job_board",
+      "requires_login": false,
+      "base_url": "https://www.indeed.com",
+      "adapter": "indeed",
+      "discovery": true,
+      "note": "Disabled 2026-09-14. Hit a reCAPTCHA on every attempt - Indeed is explicitly refusing automated access, and we do not work around that. Each attempt also opened a window that stalled the pass. Re-enable only if that changes."
+    },
+    {
+      "name": "Handshake",
+      "enabled": false,
+      "type": "internship_board",
+      "requires_login": true,
+      "base_url": "https://app.joinhandshake.com",
+      "adapter": "handshake",
+      "discovery": true,
+      "note": "Disabled 2026-09-14 at the candidate's request. Returned 0 jobs - it needs a school SSO login that was never set up. Re-enable after running scripts/setup_login.py --site handshake."
+    },
+    {
+      "name": "Greenhouse",
+      "enabled": true,
+      "type": "ats",
+      "requires_login": false,
+      "adapter": "greenhouse",
+      "discovery": true
+    },
+    {
+      "name": "Lever",
+      "enabled": true,
+      "type": "ats",
+      "requires_login": false,
+      "adapter": "lever",
+      "discovery": true
+    },
+    {
+      "name": "Workday",
+      "enabled": true,
+      "type": "ats_apply_only",
+      "requires_login": false,
+      "adapter": "workday",
+      "discovery": false,
+      "note": "Workday has no public search API; jobs are found elsewhere and applied to here."
+    },
+    {
+      "name": "JobRight",
+      "enabled": true,
+      "type": "aggregator",
+      "requires_login": false,
+      "base_url": "https://jobright.ai",
+      "adapter": "jobright",
+      "discovery": true,
+      "note": "Public /jobs/* list pages only. robots.txt Disallows /matching, /jobs/recommend, /jobs/liked and /jobs/profile - this adapter never touches those and never signs in."
+    }
+  ]
+}

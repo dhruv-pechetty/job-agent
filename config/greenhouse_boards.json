@@ -1,0 +1,14 @@
+{
+  "_instructions": "Greenhouse board tokens to poll. The token is the path segment in a board URL: https://boards.greenhouse.io/<TOKEN>. Add any company you want to track. Remove any that 404.",
+  "boards": [
+    "anthropic",
+    "databricks",
+    "stripe",
+    "figma",
+    "instacart",
+    "robinhood",
+    "duolingo",
+    "gitlab",
+    "cloudflare"
+  ]
+}

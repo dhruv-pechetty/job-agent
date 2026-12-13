@@ -1,0 +1,10 @@
+{
+  "_instructions": "Lever company slugs to poll. The slug is the path segment in a posting URL: https://jobs.lever.co/<SLUG>. Add any company you want to track.",
+  "companies": [
+    "palantir",
+    "ramp",
+    "plaid",
+    "netflix",
+    "attentive"
+  ]
+}

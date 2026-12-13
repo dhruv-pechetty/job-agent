@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Apply - AI Engineer Intern at Globex</title></head>
+<body>
+<h1>Apply for this job</h1>
+<p>Globex is hiring an AI Engineer Intern. Please upload your resume.</p>
+
+<form id="app-form" onsubmit="event.preventDefault(); document.getElementById('form-wrap').style.display='none'; document.getElementById('done').style.display='block';">
+  <h2>Personal Information</h2>
+  <div id="form-wrap">
+  <div class="field">
+    <label for="first_name">First Name *</label>
+    <input type="text" id="first_name" name="first_name" required>
+  </div>
+  <div class="field">
+    <label for="last_name">Last Name *</label>
+    <input type="text" id="last_name" name="last_name" required>
+  </div>
+  <div class="field">
+    <label for="email">Email *</label>
+    <input type="email" id="email" name="email" required>
+  </div>
+  <div class="field">
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" name="phone" placeholder="(555) 555-5555">
+  </div>
+  <div class="field">
+    <label for="linkedin">LinkedIn Profile</label>
+    <input type="url" id="linkedin" name="linkedin">
+  </div>
+
+  <h2>Education</h2>
+  <div class="field">
+    <label for="school">School</label>
+    <input type="text" id="school" name="school">
+  </div>
+  <div class="field">
+    <label for="grad">Expected graduation date</label>
+    <input type="text" id="grad" name="graduation_date">
+  </div>
+  <div class="field">
+    <label for="degree_sel">Degree</label>
+    <select id="degree_sel" name="degree">
+      <option value="">Please select</option>
+      <option value="bs">Bachelor's Degree</option>
+      <option value="ms">Master's Degree</option>
+      <option value="phd">PhD</option>
+    </select>
+  </div>
+
+  <h2>Documents</h2>
+  <div class="field">
+    <label for="resume">Resume/CV *</label>
+    <input type="file" id="resume" name="resume" required>
+  </div>
+  <div class="field">
+    <label for="cover">Cover Letter</label>
+    <input type="file" id="cover" name="cover_letter">
+  </div>
+
+  <h2>Additional Questions</h2>
+  <fieldset>
+    <legend>Are you legally authorized to work in the United States?</legend>
+    <input type="radio" id="auth_yes" name="work_auth" value="Yes"><label for="auth_yes">Yes</label>
+    <input type="radio" id="auth_no" name="work_auth" value="No"><label for="auth_no">No</label>
+  </fieldset>
+  <div class="field">
+    <label for="sponsor">Will you now or in the future require sponsorship for employment visa status?</label>
+    <select id="sponsor" name="sponsorship">
+      <option value="">Please select</option>
+      <option>Yes</option>
+      <option>No</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="why">Why do you want to work at Globex?</label>
+    <textarea id="why" name="why_globex" rows="5"></textarea>
+  </div>
+  <div class="field">
+    <label for="relocate">Are you willing to relocate?</label>
+    <select id="relocate" name="relocate"><option value="">Select</option><option>Yes</option><option>No</option></select>
+  </div>
+  <div class="field">
+    <input type="checkbox" id="terms" name="terms"><label for="terms">I certify the information provided is accurate</label>
+  </div>
+
+  <button type="submit" id="submit-btn">Submit Application</button>
+  <button type="button" id="next-btn">Save and Continue</button>
+  </div>
+</form>
+
+<div id="done" style="display:none">
+  <h2>Thank you for applying!</h2>
+  <p>We have received your application. Your application ID is GLX-2026-44190.</p>
+</div>
+</body></html>

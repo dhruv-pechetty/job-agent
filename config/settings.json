@@ -1,0 +1,69 @@
+{
+  "min_match_score": 60,
+  "auto_submit": false,
+  "require_approval": true,
+  "max_daily_applications": 25,
+  "test_mode": true,
+  "browser_headless": false,
+  "preferred_locations": [
+    "United States",
+    "Remote"
+  ],
+  "preferred_job_types": [
+    "internship",
+    "full-time"
+  ],
+  "preferred_remote": [
+    "remote",
+    "hybrid",
+    "on-site"
+  ],
+  "target_roles": [
+    "AI Engineer",
+    "AI/ML Engineer",
+    "Machine Learning Engineer",
+    "Applied AI Engineer",
+    "Generative AI Engineer",
+    "ML Engineer",
+    "Data Scientist",
+    "Business Analyst",
+    "Data Analyst",
+    "Software Engineer",
+    "AI Solutions Engineer"
+  ],
+  "excluded_companies": [],
+  "excluded_roles": [],
+  "excluded_industries": [],
+  "match_weights": {
+    "technical_skills": 0.25,
+    "experience": 0.2,
+    "role_alignment": 0.2,
+    "education": 0.1,
+    "project_alignment": 0.1,
+    "location_preferences": 0.05,
+    "work_authorization": 0.05,
+    "other_qualifications": 0.05
+  },
+  "score_labels": {
+    "90": "EXCELLENT",
+    "85": "VERY_STRONG",
+    "75": "GOOD",
+    "0": "SKIP"
+  },
+  "job_search_schedule": {
+    "morning": "08:00",
+    "midday": "12:00",
+    "evening": "18:00",
+    "daily_summary": "22:00"
+  },
+  "application_queue": {
+    "max_concurrent": 3,
+    "retry_limit": 3,
+    "retry_delay_seconds": 60
+  },
+  "rate_limits": {
+    "min_delay_between_applications_seconds": 30,
+    "max_applications_per_hour": 5
+  },
+  "min_match_score_note": "Lowered from 75 on 2026-09-14. Measured against 20 real postings, the best genuinely-matching entry-level role scored 64.5, so 75 could never be reached and nothing was ever applied to. 60 admits the strong matches (Data Analyst Associate 64.5, Data Scientist/AI Engineer 61.2) while still excluding the 40-55 band. Change any time with /threshold <n> in Telegram."
+}

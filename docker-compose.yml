@@ -1,0 +1,82 @@
+services:
+  agent:
+    build: .
+    image: job-agent:latest
+    container_name: job-agent
+    restart: unless-stopped
+
+    # Secrets come from .env only - never bake them into the image.
+    env_file:
+      - .env
+
+    environment:
+      # A container has no display, so the browser must be headless. Sites that
+      # need an interactive login are handled by running scripts/setup_login.py
+      # on the host against the same mounted profile directory.
+      BROWSER_HEADLESS: "true"
+      DATABASE_URL: "sqlite:///data/job_agent.db"
+      LOG_FILE: "logs/agent.log"
+      TZ: "${TZ:-UTC}"
+
+    volumes:
+      # Durable state - the agent must survive a container rebuild.
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./cover_letters:/app/cover_letters
+      # Browser sessions. Holds live cookies: keep it private, never commit it.
+      - ./browser_profiles:/app/browser_profiles
+      # Your verified information and resumes, read-only inside the container.
+      - ./candidate:/app/candidate:ro
+      - ./config:/app/config:ro
+
+    ports:
+      # Bound to localhost. /status exposes application state, so put auth in
+      # front of it before exposing it any wider.
+      - "127.0.0.1:8787:8787"
+
+    # Chromium needs more than the default shared memory or it crashes on
+    # heavier pages.
+    shm_size: "1gb"
+
+    healthcheck:
+      test: ["CMD", "python", "scripts/health_check.py"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 45s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  # One-shot validation: `docker compose run --rm init`
+  init:
+    build: .
+    image: job-agent:latest
+    profiles: ["tools"]
+    env_file: [.env]
+    environment:
+      BROWSER_HEADLESS: "true"
+      DATABASE_URL: "sqlite:///data/job_agent.db"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./candidate:/app/candidate
+      - ./config:/app/config
+      - ./browser_profiles:/app/browser_profiles
+    command: ["python", "scripts/initialize.py"]
+
+  # Read-only dashboard: `docker compose run --rm dashboard`
+  dashboard:
+    build: .
+    image: job-agent:latest
+    profiles: ["tools"]
+    env_file: [.env]
+    environment:
+      DATABASE_URL: "sqlite:///data/job_agent.db"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    command: ["python", "scripts/dashboard.py"]
